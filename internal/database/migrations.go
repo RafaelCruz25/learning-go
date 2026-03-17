@@ -11,7 +11,7 @@ import (
 )
 
 func RunMigrations(pool *pgxpool.Pool) error {
-	// Procurar a pasta migrations testando caminhos comuns
+
 	var migrationsDir string
 	paths := []string{
 		"migrations",
@@ -37,7 +37,6 @@ func RunMigrations(pool *pgxpool.Pool) error {
 		return nil
 	}
 
-	// Filter and sort SQL files
 	var sqlFiles []string
 	for _, file := range files {
 		if !file.IsDir() && filepath.Ext(file.Name()) == ".sql" {
@@ -46,7 +45,6 @@ func RunMigrations(pool *pgxpool.Pool) error {
 	}
 	sort.Strings(sqlFiles)
 
-	// Execute each migration
 	for _, file := range sqlFiles {
 		filePath := filepath.Join(migrationsDir, file)
 		content, err := os.ReadFile(filePath)
