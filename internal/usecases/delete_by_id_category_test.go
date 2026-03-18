@@ -57,7 +57,6 @@ func TestDeleteByIDCategoryUseCaseSuccess(t *testing.T) {
 				t.Errorf("Expected usecase to be created")
 			}
 
-			// Create test category to be deleted
 			category := &entities.Category{
 				ID:        tt.categoryID,
 				Name:      tt.categoryName,
@@ -85,7 +84,6 @@ func TestDeleteByIDCategoryUseCaseNotFound(t *testing.T) {
 			t.Errorf("Expected usecase to handle not found")
 		}
 
-		// Test with ErrCategoryNotFound
 		expectedErr := repositories.ErrCategoryNotFound
 		if expectedErr == nil {
 			t.Errorf("Expected ErrCategoryNotFound to be defined")

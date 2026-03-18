@@ -55,9 +55,7 @@ func TestListCategoryUseCaseExecute(t *testing.T) {
 				t.Errorf("Expected usecase to be created for %s", tt.name)
 			}
 
-			// Verify that we can execute without panic
 			if usecase != nil {
-				// Create test data
 				now := time.Now()
 				categories := make([]*entities.Category, 0, tt.categoryCount)
 				for i := 0; i < tt.categoryCount; i++ {
@@ -69,7 +67,6 @@ func TestListCategoryUseCaseExecute(t *testing.T) {
 					})
 				}
 
-				// Verify data integrity
 				if len(categories) != tt.categoryCount {
 					t.Errorf("Expected %d categories, got %d", tt.categoryCount, len(categories))
 				}
